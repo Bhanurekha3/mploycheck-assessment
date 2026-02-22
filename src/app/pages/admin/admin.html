@@ -1,0 +1,66 @@
+<div class="header">
+  <div class="left">
+    <strong>MPloyCheck</strong>
+  </div>
+
+  <div class="right">
+    <span>Role: {{ role }}</span>
+    <button (click)="logout()">Logout</button>
+  </div>
+</div>
+
+<div class="admin-container">
+
+  <h2>Admin Panel - User Management</h2>
+
+  <p *ngIf="successMessage" class="success-message">
+    {{ successMessage }}
+  </p>
+
+  <p *ngIf="isLoading" class="loading-text">
+    Loading...
+  </p>
+
+  <div class="add-user">
+
+    <input type="number" placeholder="User ID" [(ngModel)]="newUser.id" />
+    <input type="text" placeholder="User Name" [(ngModel)]="newUser.name" />
+
+    <select [(ngModel)]="newUser.role">
+      <option value="General User">General User</option>
+      <option value="Admin">Admin</option>
+    </select>
+
+    <button (click)="addUser()" [disabled]="isLoading">
+      Add User
+    </button>
+
+  </div>
+
+  <table>
+
+    <thead>
+      <tr>
+        <th>ID</th>
+        <th>Name</th>
+        <th>Role</th>
+        <th>Action</th>
+      </tr>
+    </thead>
+
+    <tbody>
+      <tr *ngFor="let user of users">
+        <td>{{ user.id }}</td>
+        <td>{{ user.name }}</td>
+        <td>{{ user.role }}</td>
+        <td>
+          <button (click)="deleteUser(user.id)" [disabled]="isLoading">
+            Delete
+          </button>
+        </td>
+      </tr>
+    </tbody>
+
+  </table>
+
+</div>

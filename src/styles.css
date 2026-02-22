@@ -1,1 +1,26 @@
-/* You can add global styles to this file, and also import other style files */
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 15px 30px;
+  background-color: #343a40;
+  color: white;
+}
+
+.header button {
+  padding: 6px 12px;
+  background-color: #dc3545;
+  border: none;
+  border-radius: 4px;
+  color: white;
+  cursor: pointer;
+}
+
+.header button:hover {
+  background-color: #c82333;
+}
+
+.loading-text {
+  color: blue;
+  font-weight: bold;
+}

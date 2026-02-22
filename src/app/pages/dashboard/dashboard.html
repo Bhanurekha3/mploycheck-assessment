@@ -1,0 +1,38 @@
+<div class="header">
+  <div class="left">
+    <strong>MPloyCheck</strong>
+  </div>
+
+  <div class="right">
+    <span>Role: {{ role }}</span>
+    <button (click)="logout()">Logout</button>
+  </div>
+</div>
+
+<div class="dashboard-container">
+
+  <h2>User Dashboard</h2>
+
+  <p><strong>Status:</strong> Logged in successfully</p>
+
+  <table>
+
+    <thead>
+      <tr>
+        <th>ID</th>
+        <th>Name</th>
+        <th>Access Level</th>
+      </tr>
+    </thead>
+
+    <tbody>
+      <tr *ngFor="let record of records">
+        <td>{{ record.id }}</td>
+        <td>{{ record.name }}</td>
+        <td>{{ record.role }}</td>
+      </tr>
+    </tbody>
+
+  </table>
+
+</div>

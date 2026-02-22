@@ -1,59 +1,113 @@
-# Frontend
+# MPloyCheck Assessment Project
 
-This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 21.1.4.
+## Overview
 
-## Development server
+This project is a Single Page Application (SPA) built using Angular 17 Standalone Components.  
+It implements role-based authentication and user management as required in the assessment.
 
-To start a local development server, run:
+---
 
-```bash
+## Features Implemented
+
+### 1. Role-Based Login
+- Login with User ID, Password, and Role
+- Roles:
+  - Admin
+  - General User
+- Role stored in localStorage
+
+### 2. Route Protection
+- Auth Guard implemented
+- Admin route protected
+- Manual URL access restricted
+- Unauthorized users redirected
+
+### 3. Admin Panel (User Management)
+- View all users
+- Add new users
+- Delete users
+- Loading state during async operations
+
+### 4. Async API Simulation
+- RxJS `delay()` used to simulate backend API
+- Loading state displayed during operations
+
+### 5. Persistent Storage
+- Data stored in browser localStorage
+- Users persist after refresh
+- Delete and Add operations permanent
+
+### 6. Logout Functionality
+- Clears stored role
+- Redirects to login
+- Prevents back-button access
+
+---
+
+## Architecture
+
+- Angular 17 Standalone Components
+- Modular folder structure
+- Service-based state management
+- Route Guards for access control
+- localStorage used as persistence layer
+- Clean separation of concerns
+
+Folder Structure:
+src/app/
+├── pages/
+│ ├── login/
+│ ├── dashboard/
+│ ├── admin/
+├── services/
+│ ├── auth.ts
+│ ├── user.ts
+├── guards/
+│ ├── auth-guard.ts
+├── app.routes.ts
+├── app.config.ts
+
+
+---
+
+## How To Run
+
+1. Install dependencies:
+npm install
+
+2. Run application:
 ng serve
-```
 
-Once the server is running, open your browser and navigate to `http://localhost:4200/`. The application will automatically reload whenever you modify any of the source files.
+3. Open browser:
+http://localhost:4200
 
-## Code scaffolding
+---
 
-Angular CLI includes powerful code scaffolding tools. To generate a new component, run:
+## Technologies Used
 
-```bash
-ng generate component component-name
-```
+- Angular 17
+- TypeScript
+- RxJS
+- Standalone Components
+- LocalStorage
+- Angular Router
+- Route Guards
 
-For a complete list of available schematics (such as `components`, `directives`, or `pipes`), run:
+---
 
-```bash
-ng generate --help
-```
+## Notes
 
-## Building
+- This project uses simulated async API calls.
+- Designed with modular and scalable architecture.
+- Follows clean coding principles.
 
-To build the project run:
 
-```bash
-ng build
-```
 
-This will compile your project and store the build artifacts in the `dist/` directory. By default, the production build optimizes your application for performance and speed.
 
-## Running unit tests
 
-To execute unit tests with the [Vitest](https://vitest.dev/) test runner, use the following command:
 
-```bash
-ng test
-```
 
-## Running end-to-end tests
 
-For end-to-end (e2e) testing, run:
 
-```bash
-ng e2e
-```
 
-Angular CLI does not come with an end-to-end testing framework by default. You can choose one that suits your needs.
 
-## Additional Resources
-
-For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
